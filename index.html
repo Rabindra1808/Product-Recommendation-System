@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartCart Product Recommender</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Product filters">
+        <div class="brand-lockup">
+          <span class="brand-mark">S</span>
+          <div>
+            <p>SmartCart</p>
+            <strong>AI Recommender</strong>
+          </div>
+        </div>
+
+        <section class="panel">
+          <span class="eyebrow">Search history</span>
+          <div id="historyChips" class="chips"></div>
+        </section>
+
+        <section class="panel">
+          <label for="categorySearch">Category search</label>
+          <input
+            id="categorySearch"
+            type="search"
+            placeholder="Find category from product_category_tree"
+            autocomplete="off"
+          />
+          <label for="categoryFilter">Category</label>
+          <select id="categoryFilter"></select>
+        </section>
+
+        <button id="clearHistory" class="secondary-button" type="button">Clear history</button>
+      </aside>
+
+      <section class="content">
+        <header class="hero">
+          <div>
+            <span class="eyebrow">Naive Bayes + TF-IDF + Cosine Similarity</span>
+            <h1>Discover products that match what shoppers search for.</h1>
+          </div>
+          <div class="search-box">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search shoes, watch, mobile, sofa..."
+              autocomplete="off"
+            />
+            <button id="searchButton" type="button" disabled>Search</button>
+          </div>
+        </header>
+
+        <section class="stats-grid" aria-label="Recommendation stats">
+          <article>
+            <span>Products loaded</span>
+            <strong id="productCount">0</strong>
+          </article>
+          <article>
+            <span>Predicted category</span>
+            <strong id="predictedCategory">Learning</strong>
+          </article>
+          <article>
+            <span>History profile</span>
+            <strong id="historyProfile">Balanced</strong>
+          </article>
+        </section>
+
+        <section class="section-heading">
+          <div>
+            <span class="eyebrow">Search</span>
+            <h2 id="searchResultsTitle">Explore products</h2>
+          </div>
+          <span id="searchStatusText" class="status">Loading dataset...</span>
+        </section>
+
+        <section id="searchGrid" class="product-grid" aria-live="polite"></section>
+
+        <section class="section-heading recommendation-heading">
+          <div>
+            <span class="eyebrow">Recommendation</span>
+            <h2 id="recommendationTitle">Recommended for you</h2>
+          </div>
+          <span id="recommendationStatusText" class="status">Learning from searches</span>
+        </section>
+
+        <section id="recommendationGrid" class="product-grid compact-grid" aria-live="polite"></section>
+      </section>
+    </main>
+
+    <template id="productCardTemplate">
+      <article class="product-card" tabindex="0" role="button">
+        <div class="image-wrap">
+          <img alt="" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <div class="product-meta">
+            <span class="category-pill"></span>
+            <span class="score-pill"></span>
+          </div>
+          <h3></h3>
+          <p class="description"></p>
+          <div class="product-bottom">
+            <div>
+              <strong class="price"></strong>
+              <span class="mrp"></span>
+            </div>
+            <span class="brand"></span>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <section id="searchPanel" class="search-panel" aria-hidden="true">
+      <div class="search-panel-backdrop" data-close-search></div>
+      <article class="search-page" role="dialog" aria-modal="true" aria-labelledby="searchPanelTitle">
+        <header class="search-page-header">
+          <div>
+            <span class="eyebrow">Search results</span>
+            <h2 id="searchPanelTitle">Similar products</h2>
+          </div>
+          <button class="details-close" type="button" data-close-search aria-label="Close search results">x</button>
+        </header>
+
+        <section class="section-heading">
+          <div>
+            <span class="eyebrow">Similar products</span>
+            <h3>Best matches for your search</h3>
+          </div>
+          <span id="panelSimilarStatus" class="status">0 products</span>
+        </section>
+        <section id="panelSimilarGrid" class="product-grid compact-grid" aria-live="polite"></section>
+        <button id="viewMoreSimilar" class="view-more-button" type="button">View more &gt;&gt;</button>
+
+      </article>
+    </section>
+
+    <section id="detailsPanel" class="details-panel" aria-hidden="true">
+      <div class="details-backdrop" data-close-details></div>
+      <article class="details-card" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+        <button class="details-close" type="button" data-close-details aria-label="Close details">x</button>
+        <div class="details-image">
+          <img id="detailsImage" alt="" />
+        </div>
+        <div class="details-content">
+          <span id="detailsCategory" class="category-pill"></span>
+          <h2 id="detailsTitle"></h2>
+          <div class="details-price-row">
+            <strong id="detailsPrice"></strong>
+            <span id="detailsMrp"></span>
+          </div>
+          <dl class="details-facts">
+            <div>
+              <dt>Brand</dt>
+              <dd id="detailsBrand"></dd>
+            </div>
+            <div>
+              <dt>Rating</dt>
+              <dd id="detailsRating"></dd>
+            </div>
+          </dl>
+          <h3>Product details</h3>
+          <p id="detailsDescription"></p>
+          <h3>Specifications</h3>
+          <div id="detailsSpecs" class="spec-list"></div>
+        </div>
+      </article>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
